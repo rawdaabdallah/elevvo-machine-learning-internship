@@ -1,50 +1,53 @@
 # Elevvo Machine Learning Internship
 
-This repository contains four machine learning projects I completed as part of the Elevvo Pathways Machine Learning Internship.
+Six machine learning projects I completed during the Elevvo Pathways Machine Learning Internship, using Python and scikit-learn.
 
-Through these projects, I practiced working with datasets, cleaning and visualizing data, training machine learning models, and evaluating their performance using Python.
+| Project | Model | Main result on test data |
+|---|---|---|
+| [Smartphone activity recognition](Task_4_Smartphone_Activity_Recognition.ipynb) | Random Forest | 92.6% accuracy |
+| [Loan approval prediction](Task_4_Loan_Approval_Prediction.ipynb) | Decision Tree | 96.8% accuracy |
+| [Forest cover classification](Task_3_Forest_Cover_Classification.ipynb) | Decision Tree | 76.8% accuracy |
+| [Online shopping purchase prediction](Task_3_Online_Shopping_Purchase_Prediction.ipynb) | Decision Tree | Found 86.6% of purchases |
+| [Customer segmentation](Task_2_Customer_Segmentation.ipynb) | K-Means | Five customer groups |
+| [Student score prediction](Task_1_Student_Score_Prediction.ipynb) | Linear Regression | R² = 0.232 |
 
-## Projects
+## Smartphone activity recognition
 
-### Task 1: Student Score Prediction
-- **Objective:** Predict students' exam scores based on study hours.
-- **Model:** Linear Regression
-- **Results:** MAE = 2.45, MSE = 10.86, R² = 0.232
-- **Skills:** Data cleaning, regression, visualization, model evaluation.
+Recognises six activities from phone motion-sensor data. It was tested on people who were not in the training data. It has [its own repository](https://github.com/rawdaabdallah/smartphone-activity-recognition) with more detail.
 
-### Task 2: Customer Segmentation
-- **Objective:** Group mall customers based on annual income and spending scores.
-- **Model:** K-Means Clustering
-- **Results:** Identified five customer segments from 200 customers.
-- **Skills:** Unsupervised learning, feature scaling, Elbow Method, clustering visualization.
+## Loan approval prediction
 
-### Task 3: Forest Cover Type Classification
-- **Objective:** Predict forest cover types using environmental and cartographic data.
-- **Model:** Decision Tree Classifier
-- **Results:** 76.8% test accuracy using a sample of 30,000 records.
-- **Skills:** Multiclass classification, confusion matrices, feature importance.
+Predicts whether a loan application is approved, using 4,269 applications. Precision was 98.3%, recall 96.6% and F1-score 97.4%.
 
-### Task 4: Loan Approval Prediction
-- **Objective:** Predict whether loan applications will be approved or rejected.
-- **Model:** Decision Tree Classifier
-- **Results:** 96.8% accuracy, 98.3% precision, 96.6% recall, and 97.4% F1-score.
-- **Skills:** Binary classification, categorical encoding, class imbalance, evaluation metrics.
+## Forest cover classification
 
-## Tools and Libraries
+Predicts one of seven forest types from environmental data, using a sample of 30,000 records. Forest types with fewer examples were harder to predict.
 
-- Python
-- Google Colab
-- Pandas
-- NumPy
-- Matplotlib
-- Scikit-learn
+![Most important features for forest cover](images/forest_features.png)
 
-## What I Learned
+## Online shopping purchase prediction
 
-These projects helped me understand the basic machine learning workflow, from exploring a dataset to preparing features, training a model, making predictions, and evaluating the results.
+Predicts whether a website visit ends in a purchase. Most visits do not, so accuracy alone is misleading:
 
-I also gained hands-on experience with regression, clustering, binary classification, and multiclass classification.
+| Model | Accuracy | Purchases found (recall) | Precision |
+|---|---|---|---|
+| Baseline: always "no purchase" | 84.4% | 0% | 0% |
+| Decision Tree | 83.3% | 86.6% | 48.1% |
 
-## Acknowledgment
+The baseline has slightly higher accuracy but never finds a purchase.
 
-Projects completed as part of the Elevvo Pathways Machine Learning Internship.Projects completed as part of the Elevvo Pathways Machine Learning Internship.
+## Customer segmentation
+
+Groups 200 mall customers by income and spending score. The elbow method helped choose five groups.
+
+![Customer groups by income and spending score](images/customer_segments.png)
+
+## Student score prediction
+
+Predicts exam scores from study hours alone, with an average error of 2.45 points. The low R² shows that study hours explain only about 23% of the variation in scores.
+
+## Run the notebooks
+
+Open a notebook in [Google Colab](https://colab.research.google.com/) and run the cells in order. The student, loan and shopping notebooks ask you to upload a CSV file. The others download their data.
+
+**Tools:** Python, pandas, NumPy, Matplotlib, scikit-learn, Google Colab
